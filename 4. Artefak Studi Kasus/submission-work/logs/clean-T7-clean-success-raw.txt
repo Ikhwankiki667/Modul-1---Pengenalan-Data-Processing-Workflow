@@ -1,0 +1,20 @@
+﻿E01 - Successful Run (input: payment-events.csv)
+===========================================
+
+ Container student-starter-processor-1 Recreate 
+ Container student-starter-processor-1 Recreated 
+Attaching to processor-1, validator-1
+ Container student-starter-processor-1 Starting 
+ Container student-starter-processor-1 Started 
+ Container student-starter-processor-1 Waiting 
+processor-1  | Processor completed: input=4 unique_event_ids=4
+processor-1  | Output written: /output/processed.csv
+
+processor-1 exited with code 0
+ Container student-starter-processor-1 Exited 
+ Container student-starter-validator-1 Starting 
+ Container student-starter-validator-1 Started 
+validator-1  | Validation passed: 4 logical records
+
+validator-1 exited with code 0
+

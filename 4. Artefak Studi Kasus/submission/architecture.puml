@@ -1,0 +1,42 @@
+@startuml
+title Modul 1 Bagian 4 — Local Payment Processing Workflow (solusi)
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+rectangle "Local Source\npayment-events.csv" as source
+
+component "Processor\n(process.py)" as processor
+database "Processed Output\n/output/processed.csv" as output
+component "Validator\n(validate.py)" as validator
+rectangle "Rerun / Recovery\nsetelah penyebab diperbaiki" as rerun
+rectangle "Done\n(exit code 0)" as done
+
+source --> processor : read input
+processor --> output : write logical records\n(atomic: tmp file -> replace)
+output --> validator : validate
+validator --> done : validation result
+
+note right of processor
+  <b>Idempotency strategy:</b>
+  dedup berdasarkan event_id
+  (satu event_id = satu logical record)
+end note
+
+note right of output
+  <b>Rerun:</b>
+  input sama -> output logis sama,
+  tanpa duplicate effect
+  (full rewrite atomic, bukan append)
+end note
+
+note bottom of processor
+  <b>Failure point:</b>
+  processor gagal (exit != 0)
+  -> validator tidak dijalankan
+end note
+
+processor --> validator : dependency:\nservice_completed_successfully
+rerun --> processor : rerun aman\n(pipeline idempoten)
+
+@enduml

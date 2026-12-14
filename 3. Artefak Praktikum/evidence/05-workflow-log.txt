@@ -1,0 +1,153 @@
+﻿MODUL 1 - BAGIAN 3 - WORKFLOW LOG (hasil eksekusi)
+================================================
+
+(1) ENVIRONMENT
+docker --version
+Docker version 29.2.1, build a5c7197
+
+docker compose version
+Docker Compose version v5.0.2
+
+docker compose config -q   (exit code = 0 berarti konfigurasi valid)
+exit code: 0
+
+
+(2) NORMAL RUN (input.csv)
+ Network 3artefakpraktikum_default Creating 
+ Network 3artefakpraktikum_default Created 
+ Container 3artefakpraktikum-processor-1 Creating 
+ Container 3artefakpraktikum-processor-1 Created 
+ Container 3artefakpraktikum-validator-1 Creating 
+ Container 3artefakpraktikum-validator-1 Created 
+Attaching to processor-1, validator-1
+ Container 3artefakpraktikum-processor-1 Starting 
+ Container 3artefakpraktikum-processor-1 Started 
+ Container 3artefakpraktikum-processor-1 Waiting 
+processor-1  | Input: /data/input.csv
+processor-1  | Unique records: 3
+processor-1  | Output: /output/processed.csv
+ Container 3artefakpraktikum-processor-1 Exited 
+ Container 3artefakpraktikum-validator-1 Starting 
+
+processor-1 exited with code 0
+ Container 3artefakpraktikum-validator-1 Started 
+validator-1  | Validation passed
+validator-1  | Validated logical records: 3
+
+validator-1 exited with code 0
+
+
+(3) DUPLICATE EVENT TEST (input-duplicate.csv: 4 rows, event_id 1001 x2)
+ Container 3artefakpraktikum-processor-1 Recreate 
+ Container 3artefakpraktikum-processor-1 Recreated 
+Attaching to processor-1, validator-1
+ Container 3artefakpraktikum-processor-1 Starting 
+ Container 3artefakpraktikum-processor-1 Started 
+ Container 3artefakpraktikum-processor-1 Waiting 
+processor-1  | Input: /data/input-duplicate.csv
+processor-1  | Unique records: 3
+processor-1  | Output: /output/processed.csv
+ Container 3artefakpraktikum-processor-1 Exited 
+ Container 3artefakpraktikum-validator-1 Starting 
+
+processor-1 exited with code 0
+ Container 3artefakpraktikum-validator-1 Started 
+validator-1  | Validation passed
+validator-1  | Validated logical records: 3
+
+validator-1 exited with code 0
+
+
+(4) RERUN + HASH
+Attaching to processor-1, validator-1
+ Container 3artefakpraktikum-processor-1 Starting 
+ Container 3artefakpraktikum-processor-1 Started 
+ Container 3artefakpraktikum-processor-1 Waiting 
+processor-1  | Input: /data/input-duplicate.csv
+processor-1  | Unique records: 3
+processor-1  | Output: /output/processed.csv
+
+processor-1 exited with code 0
+ Container 3artefakpraktikum-processor-1 Exited 
+ Container 3artefakpraktikum-validator-1 Starting 
+ Container 3artefakpraktikum-validator-1 Started 
+validator-1  | Validation passed
+validator-1  | Validated logical records: 3
+
+validator-1 exited with code 0
+
+
+Rerun idempotency check (input-duplicate.csv)
+=============================================
+
+Run 1 : Unique records = 3, Validation passed = 3 logical records
+        sha256 = DC0A81B8808723F9D6A673F92F29DD0C6F7F742A7214FF73C29BEC79C6F22790
+Run 2 : Unique records = 3, Validation passed = 3 logical records
+        sha256 = DC0A81B8808723F9D6A673F92F29DD0C6F7F742A7214FF73C29BEC79C6F22790
+
+Hash identik  -> eksekusi ulang dengan input yang sama menghasilkan
+output logis yang sama, tanpa duplicate effect.
+
+Isi output/processed.csv:
+event_id,customer,amount,status
+1001,C01,50000,processed
+1002,C02,75000,processed
+1003,C03,30000,processed
+
+
+(5) FAILURE INJECTION (FAIL_MODE=1)
+ Container 3artefakpraktikum-processor-1 Recreate 
+ Container 3artefakpraktikum-processor-1 Recreated 
+Attaching to processor-1, validator-1
+ Container 3artefakpraktikum-processor-1 Starting 
+ Container 3artefakpraktikum-processor-1 Started 
+ Container 3artefakpraktikum-processor-1 Waiting 
+processor-1  | Traceback (most recent call last):
+processor-1  |   File "/processor/process.py", line 13, in <module>
+processor-1  |     raise RuntimeError("Intentional failure injection: FAIL_MODE=1")
+processor-1  | RuntimeError: Intentional failure injection: FAIL_MODE=1
+ Container 3artefakpraktikum-processor-1 Error service "processor" didn't complete successfully: exit 1
+service "processor" didn't complete successfully: exit 1
+
+
+(6) RECOVERY (FAIL_MODE=0)
+ Container 3artefakpraktikum-processor-1 Recreate 
+ Container 3artefakpraktikum-processor-1 Recreated 
+Attaching to processor-1, validator-1
+ Container 3artefakpraktikum-processor-1 Starting 
+ Container 3artefakpraktikum-processor-1 Started 
+ Container 3artefakpraktikum-processor-1 Waiting 
+processor-1  | Input: /data/input-duplicate.csv
+processor-1  | Unique records: 3
+processor-1  | Output: /output/processed.csv
+ Container 3artefakpraktikum-processor-1 Exited 
+ Container 3artefakpraktikum-validator-1 Starting 
+
+processor-1 exited with code 0
+ Container 3artefakpraktikum-validator-1 Started 
+validator-1  | Validation passed
+validator-1  | Validated logical records: 3
+
+validator-1 exited with code 0
+
+
+(7) KONDISI AKHIR NORMAL (input.csv)
+ Container 3artefakpraktikum-processor-1 Recreate 
+ Container 3artefakpraktikum-processor-1 Recreated 
+Attaching to processor-1, validator-1
+ Container 3artefakpraktikum-processor-1 Starting 
+ Container 3artefakpraktikum-processor-1 Started 
+ Container 3artefakpraktikum-processor-1 Waiting 
+processor-1  | Input: /data/input.csv
+processor-1  | Unique records: 3
+processor-1  | Output: /output/processed.csv
+ Container 3artefakpraktikum-processor-1 Exited 
+ Container 3artefakpraktikum-validator-1 Starting 
+
+processor-1 exited with code 0
+ Container 3artefakpraktikum-validator-1 Started 
+validator-1  | Validation passed
+validator-1  | Validated logical records: 3
+
+validator-1 exited with code 0
+

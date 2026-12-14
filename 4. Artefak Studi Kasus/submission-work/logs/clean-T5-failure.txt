@@ -1,0 +1,17 @@
+﻿ Container student-starter-processor-1 Recreate 
+ Container student-starter-processor-1 Recreated 
+Attaching to processor-1, validator-1
+ Container student-starter-processor-1 Starting 
+ Container student-starter-processor-1 Started 
+ Container student-starter-processor-1 Waiting 
+processor-1  | PROCESSOR FAILURE: intentional failure requested by FAIL_MODE=1
+
+processor-1 exited with code 1
+ Compose Stopping Aborting on container exit...
+ Container student-starter-validator-1 Stopping 
+ Container student-starter-validator-1 Stopped 
+ Container student-starter-processor-1 Stopping 
+ Container student-starter-processor-1 Stopped 
+ Container student-starter-processor-1 Error service "processor" didn't complete successfully: exit 1
+service "processor" didn't complete successfully: exit 1
+

@@ -1,0 +1,131 @@
+﻿ Image student-starter-processor Building 
+ Image student-starter-validator Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.32kB done
+#1 DONE 0.0s
+
+#2 [processor internal] load build definition from Dockerfile
+#2 transferring dockerfile: 138B 0.1s done
+#2 DONE 0.1s
+
+#3 [validator internal] load build definition from Dockerfile
+#3 transferring dockerfile: 141B 0.1s done
+#3 DONE 0.1s
+
+#4 [validator internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 19.7s
+
+#5 [processor internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.1s
+
+#6 [validator internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.1s
+
+#7 [processor 1/3] FROM docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#7 resolve docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#7 ...
+
+#8 [processor internal] load build context
+#8 transferring context: 1.75kB done
+#8 DONE 0.1s
+
+#9 [validator internal] load build context
+#9 transferring context: 1.07kB 0.0s done
+#9 DONE 0.1s
+
+#7 [processor 1/3] FROM docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#7 resolve docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 0.1s done
+#7 sha256:75b6a36c64a1cf3520fc4b4aae4739d5caa8a6a05c27835a920a61784c9c32f8 0B / 1.29MB 0.2s
+#7 sha256:bbc5a12237474ec0b23b5051260d56d6436a24d70d9cad961adebe7a037ed813 0B / 249B 0.2s
+#7 sha256:6912e23eb44595b44dc6d9882b34f305ad6f6e9667cec70b13e5dbc4f8cd97f4 0B / 12.12MB 0.2s
+#7 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 0B / 29.84MB 0.2s
+#7 sha256:75b6a36c64a1cf3520fc4b4aae4739d5caa8a6a05c27835a920a61784c9c32f8 1.29MB / 1.29MB 0.5s done
+#7 sha256:bbc5a12237474ec0b23b5051260d56d6436a24d70d9cad961adebe7a037ed813 249B / 249B 0.6s
+#7 sha256:bbc5a12237474ec0b23b5051260d56d6436a24d70d9cad961adebe7a037ed813 249B / 249B 0.6s done
+#7 sha256:6912e23eb44595b44dc6d9882b34f305ad6f6e9667cec70b13e5dbc4f8cd97f4 3.15MB / 12.12MB 1.1s
+#7 sha256:6912e23eb44595b44dc6d9882b34f305ad6f6e9667cec70b13e5dbc4f8cd97f4 5.24MB / 12.12MB 1.2s
+#7 sha256:6912e23eb44595b44dc6d9882b34f305ad6f6e9667cec70b13e5dbc4f8cd97f4 7.34MB / 12.12MB 1.4s
+#7 sha256:6912e23eb44595b44dc6d9882b34f305ad6f6e9667cec70b13e5dbc4f8cd97f4 10.49MB / 12.12MB 1.5s
+#7 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 3.15MB / 29.84MB 1.4s
+#7 sha256:6912e23eb44595b44dc6d9882b34f305ad6f6e9667cec70b13e5dbc4f8cd97f4 12.12MB / 12.12MB 1.6s done
+#7 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 5.24MB / 29.84MB 1.5s
+#7 sha256:6912e23eb44595b44dc6d9882b34f305ad6f6e9667cec70b13e5dbc4f8cd97f4 12.12MB / 12.12MB 1.6s done
+#7 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 12.58MB / 29.84MB 1.8s
+#7 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 16.78MB / 29.84MB 2.0s
+#7 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 19.92MB / 29.84MB 2.1s
+#7 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 24.12MB / 29.84MB 2.3s
+#7 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 28.31MB / 29.84MB 2.4s
+#7 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 29.84MB / 29.84MB 2.5s done
+#7 sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 29.84MB / 29.84MB 2.5s done
+#7 extracting sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e
+#7 extracting sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 0.8s done
+#7 extracting sha256:75b6a36c64a1cf3520fc4b4aae4739d5caa8a6a05c27835a920a61784c9c32f8
+#7 extracting sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e 0.8s done
+#7 extracting sha256:75b6a36c64a1cf3520fc4b4aae4739d5caa8a6a05c27835a920a61784c9c32f8 0.1s done
+#7 extracting sha256:6912e23eb44595b44dc6d9882b34f305ad6f6e9667cec70b13e5dbc4f8cd97f4
+#7 extracting sha256:6912e23eb44595b44dc6d9882b34f305ad6f6e9667cec70b13e5dbc4f8cd97f4 0.5s done
+#7 extracting sha256:6912e23eb44595b44dc6d9882b34f305ad6f6e9667cec70b13e5dbc4f8cd97f4 0.5s done
+#7 extracting sha256:bbc5a12237474ec0b23b5051260d56d6436a24d70d9cad961adebe7a037ed813 0.0s done
+#7 DONE 4.2s
+
+#10 [validator 2/3] WORKDIR /app
+#10 DONE 0.2s
+
+#11 [processor 3/3] COPY process.py /app/process.py
+#11 DONE 0.0s
+
+#12 [validator 3/3] COPY validate.py /app/validate.py
+#12 DONE 0.0s
+
+#13 [validator] exporting to image
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 exporting manifest sha256:65bc92adb70cb358d21810ad283617ee2d30854b9e310bb9dec6bf15486232fa 0.0s done
+#13 exporting config sha256:ced970f03234735354b82a8df24f29cccc6b2d7c775faf9d75ba59a49a299e95 0.0s done
+#13 exporting attestation manifest sha256:d743d0d813e10a2d6f49423b265145208514ab1f22588a84424353ed19852d3a 0.1s done
+#13 exporting manifest list sha256:77a8c221ddddf27b05dd7884424081976d846bd676f2c31f3bacaab1d652e42e
+#13 exporting manifest list sha256:77a8c221ddddf27b05dd7884424081976d846bd676f2c31f3bacaab1d652e42e 0.0s done
+#13 naming to docker.io/library/student-starter-validator:latest 0.0s done
+#13 unpacking to docker.io/library/student-starter-validator:latest
+#13 unpacking to docker.io/library/student-starter-validator:latest 0.1s done
+#13 DONE 0.5s
+
+#14 [processor] exporting to image
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:d1ecc6556643fc7cfe966ee85eebac37d3384a852d85ea1c06d18c93fe3a2c17 0.0s done
+#14 exporting config sha256:1cdc99692619bea4495e2461a45e2ae838a7b27e32069c9c55937a34bcb9c23f 0.0s done
+#14 exporting attestation manifest sha256:081598b2a81ad2907feabb7b8e8fb8529b7aa5bd382b3d31d4bbd55e1da5367e 0.1s done
+#14 exporting manifest list sha256:471fbf21fac5d24584df97d634491c5d1edf32a8662ccab88bfc99c8830b4982 0.0s done
+#14 naming to docker.io/library/student-starter-processor:latest 0.0s done
+#14 unpacking to docker.io/library/student-starter-processor:latest 0.1s done
+#14 DONE 0.5s
+
+#15 [processor] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [validator] resolving provenance for metadata file
+#16 DONE 0.0s
+ Image student-starter-processor Built 
+ Image student-starter-validator Built 
+ Network student-starter_default Creating 
+ Network student-starter_default Created 
+ Container student-starter-processor-1 Creating 
+ Container student-starter-processor-1 Created 
+ Container student-starter-validator-1 Creating 
+ Container student-starter-validator-1 Created 
+Attaching to processor-1, validator-1
+ Container student-starter-processor-1 Starting 
+ Container student-starter-processor-1 Started 
+ Container student-starter-processor-1 Waiting 
+processor-1  | Processor completed: input=4 unique_event_ids=4
+processor-1  | Output written: /output/processed.csv
+
+[Kprocessor-1 exited with code 0
+ Container student-starter-processor-1 Exited 
+ Container student-starter-validator-1 Starting 
+ Container student-starter-validator-1 Started 
+validator-1  | Validation passed: 4 logical records
+
+[Kvalidator-1 exited with code 0

@@ -1,0 +1,16 @@
+﻿Rerun idempotency check (input-duplicate.csv)
+=============================================
+
+Run 1 : Unique records = 3, Validation passed = 3 logical records
+        sha256 = DC0A81B8808723F9D6A673F92F29DD0C6F7F742A7214FF73C29BEC79C6F22790
+Run 2 : Unique records = 3, Validation passed = 3 logical records
+        sha256 = DC0A81B8808723F9D6A673F92F29DD0C6F7F742A7214FF73C29BEC79C6F22790
+
+Hash identik  -> eksekusi ulang dengan input yang sama menghasilkan
+output logis yang sama, tanpa duplicate effect.
+
+Isi output/processed.csv:
+event_id,customer,amount,status
+1001,C01,50000,processed
+1002,C02,75000,processed
+1003,C03,30000,processed

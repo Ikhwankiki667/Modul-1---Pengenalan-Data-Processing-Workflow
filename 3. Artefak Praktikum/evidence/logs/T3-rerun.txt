@@ -1,0 +1,16 @@
+﻿Attaching to processor-1, validator-1
+ Container 3artefakpraktikum-processor-1 Starting 
+ Container 3artefakpraktikum-processor-1 Started 
+ Container 3artefakpraktikum-processor-1 Waiting 
+processor-1  | Input: /data/input-duplicate.csv
+processor-1  | Unique records: 3
+processor-1  | Output: /output/processed.csv
+
+[Kprocessor-1 exited with code 0
+ Container 3artefakpraktikum-processor-1 Exited 
+ Container 3artefakpraktikum-validator-1 Starting 
+ Container 3artefakpraktikum-validator-1 Started 
+validator-1  | Validation passed
+validator-1  | Validated logical records: 3
+
+[Kvalidator-1 exited with code 0

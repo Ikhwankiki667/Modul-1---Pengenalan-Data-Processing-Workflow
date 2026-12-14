@@ -1,0 +1,9 @@
+﻿docker --version
+Docker version 29.2.1, build a5c7197
+
+docker compose version
+Docker Compose version v5.0.2
+
+docker compose config -q   (exit code = 0 berarti konfigurasi valid)
+exit code: 0
+

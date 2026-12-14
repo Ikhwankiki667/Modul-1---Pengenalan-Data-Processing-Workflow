@@ -1,0 +1,36 @@
+@startuml
+title Local Payment Processing Workflow
+
+skinparam componentStyle rectangle
+
+rectangle "Local Source\npayment-events.csv" as source
+
+component "Processor" as processor
+database "Processed Output\n/output/processed.csv" as output
+component "Validator" as validator
+
+source --> processor : read input
+processor --> output : write logical records
+output --> validator : validate
+validator --> [*] : validation result
+
+note right of processor
+Idempotency:
+event_id
+end note
+
+note right of output
+Rerun:
+same logical result
+without duplicate effect
+end note
+
+note bottom of processor
+Failure point:
+processing can fail
+and be rerun after fix
+end note
+
+processor --> validator : dependency:\ncompleted successfully
+
+@enduml
